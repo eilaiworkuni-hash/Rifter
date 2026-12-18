@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifter: Riftbound card library for Android</title>
+<meta name="description" content="Rifter is an Android card library and collection manager for Riftbound players.">
+<style>
+  :root {
+    --bg: #fbf8f4;
+    --surface: #ffffff;
+    --text: #1d1b19;
+    --muted: #625c55;
+    --accent: #d96c00;
+    --line: #e7e0d7;
+    --ph: #efe8de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c;
+      --surface: #1c2027;
+      --text: #f1ede7;
+      --muted: #a9a29a;
+      --accent: #ff9a2e;
+      --line: #2b313a;
+      --ph: #242a33;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 56px 0 32px; }
+  h1 { font-size: clamp(2.4rem, 8vw, 3.6rem); margin: 0 0 8px; color: var(--accent); letter-spacing: -0.02em; }
+  .tag { font-size: 1.2rem; color: var(--muted); max-width: 36em; margin: 0; }
+  .status {
+    display: inline-block; margin-top: 20px; padding: 6px 12px;
+    border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; color: var(--muted);
+    background: var(--surface);
+  }
+  section { padding: 28px 0; }
+  h2 { font-size: 1.5rem; margin: 0 0 16px; }
+  .features { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .shots { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  figure { margin: 0; }
+  .frame {
+    aspect-ratio: 9 / 19.5; background: var(--ph); border: 1px solid var(--line);
+    border-radius: 18px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame.missing::after { content: "Screenshot"; color: var(--muted); font-size: .9rem; }
+  figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); text-align: center; }
+  ol { padding-left: 1.2em; margin: 0; }
+  ol li { margin-bottom: 8px; }
+  .not { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 24px; padding: 24px 0 48px; color: var(--muted); font-size: .9rem; }
+  footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Rifter</h1>
+    <p class="tag">A card library and collection manager for Riftbound players, on Android.</p>
+    <span class="status">Working prototype. Not yet released on Google Play.</span>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="features">
+      <div class="card"><h3>Scan cards</h3><p>Point the phone camera at the set code and number printed on a card. Rifter identifies the exact card and adds it to a scan list.</p></div>
+      <div class="card"><h3>Collection and wishlist</h3><p>Keep track of the cards you own and the ones you want, with the number of copies of each.</p></div>
+      <div class="card"><h3>Card library</h3><p>Browse and search every card, and see an estimated market value for your collection.</p></div>
+      <div class="card"><h3>Friends and trades</h3><p>Add friends, look at each other's collections, and propose card swaps that the other player accepts or declines.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screens</h2>
+    <div class="shots">
+      <figure><div class="frame"><img src="screenshots/scan.png" alt="Scan screen" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Scan</figcaption></figure>
+      <figure><div class="frame"><img src="screenshots/library.png" alt="Library screen" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Library</figcaption></figure>
+      <figure><div class="frame"><img src="screenshots/collection.png" alt="Collection screen" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Collection</figcaption></figure>
+      <figure><div class="frame"><img src="screenshots/friends.png" alt="Friends screen" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Friends</figcaption></figure>
+      <figure><div class="frame"><img src="screenshots/trades.png" alt="Trades screen" onerror="this.parentElement.classList.add('missing');this.remove()"></div><figcaption>Trades</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>User flow</h2>
+    <ol>
+      <li>Create an account and log in.</li>
+      <li>Open <strong>Scan</strong>, point the camera at a card and tap. The card appears in the scan list with its price.</li>
+      <li>Open the list, remove any mistakes, then add all cards to <strong>Collection</strong> or <strong>Wishlist</strong>.</li>
+      <li>Use <strong>Library</strong> to browse and search all cards.</li>
+      <li>In <strong>Friends</strong>, send a request. Once accepted, view each other's collections.</li>
+      <li>In <strong>Trades</strong>, pick cards from both collections and send an offer. The friend accepts or declines.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What Rifter is not</h2>
+    <p class="not">Rifter does not simulate or replicate Riftbound gameplay, enforce rules, rank players, or show metagame data such as win or play rates. It is a card library and collection tool.</p>
+  </section>
+
+  <footer>
+    <p>Rifter was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+    <p>Contact: YOUR-EMAIL-HERE</p>
+  </footer>
+</div>
+</body>
+</html>
